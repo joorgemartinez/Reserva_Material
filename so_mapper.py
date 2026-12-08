@@ -566,13 +566,8 @@ def main():
         docs = list_salesorders_between(start_utc, end_utc, verbose=args.verbose)
     else:
         start_utc, end_utc = madrid_year_to_date_bounds_epoch_seconds()
+        # La ventana YTD ya llega hasta hoy 23:59, no hace falta otra consulta de HOY
         docs = list_salesorders_between(start_utc, end_utc, verbose=args.verbose)
-        # Unión defensiva con HOY completo
-        s_today, e_today = madrid_day_bounds_epoch_seconds(day_offset=0)
-        if args.verbose:
-            print("[union] añadiendo ventana HOY (00:00–23:59) a resultados YTD")
-        docs_today = list_salesorders_between(s_today, e_today, verbose=args.verbose)
-        docs.extend(docs_today)
 
     # Deduplicar por ID y ordenar por fecha
     def _doc_id(d):

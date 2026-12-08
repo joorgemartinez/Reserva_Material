@@ -1,9 +1,7 @@
 name: Holded New Orders Mailer
 
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"   # cada ~15 min (UTC)
-  workflow_dispatch:
+  workflow_dispatch:   # lo lanza cron-job.org (*/20 7-22 * * *, Europe/Madrid)
 
 permissions:
   contents: write
